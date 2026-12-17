@@ -37,6 +37,7 @@ License:	MIT
 Group:		System/Libraries
 Url:		https://gitlab.freedesktop.org/glvnd/libglvnd
 Source0:	https://gitlab.freedesktop.org/glvnd/libglvnd/-/archive/v%{version}/%{name}-v%{version}.tar.bz2
+# 1.7.1 already has the 2023 EGL, loongarch64, and largefile commits.
 BuildRequires:	meson
 BuildRequires:	python-libxml2
 BuildRequires:	pkgconfig(glproto)
@@ -52,11 +53,6 @@ BuildRequires:	devel(libxcb)
 BuildRequires:	devel(libXau)
 BuildRequires:	devel(libXdmcp)
 %endif
-
-%patchlist
-https://gitlab.freedesktop.org/glvnd/libglvnd/-/commit/cc263984adffd5fff0aa1191f2cc5d72ceb55795.patch
-https://gitlab.freedesktop.org/glvnd/libglvnd/-/commit/ce2d1ebf93c8d72f31ae401a525a51cf24bb0665.patch
-https://gitlab.freedesktop.org/glvnd/libglvnd/-/commit/956d2d3f531841cabfeddd940be4c48b00c226b4.patch
 
 %description
 libglvnd is an implementation of the vendor-neutral dispatch layer for
