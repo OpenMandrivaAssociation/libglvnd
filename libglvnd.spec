@@ -52,6 +52,11 @@ BuildRequires:	devel(libXext)
 BuildRequires:	devel(libxcb)
 BuildRequires:	devel(libXau)
 BuildRequires:	devel(libXdmcp)
+# clang -m32 links crt and compiler-rt from the i686 cross toolchain.
+BuildRequires:	cross-i686-openmandriva-linux-gnu-clang
+BuildRequires:	cross-i686-openmandriva-linux-gnu-libc
+BuildRequires:	cross-i686-openmandriva-linux-gnu-binutils
+BuildRequires:	cross-i686-openmandriva-linux-gnu-gcc
 %endif
 
 %description
@@ -322,6 +327,20 @@ initially, has file conflicts with them).
 %autosetup -p1 -n %{name}-v%{version}
 
 %if %{with compat32}
+# The 32-bit meson setup does not remove -flto. Drop it before that setup
+# copies the flags and appends -m32.
+CFLAGS="${CFLAGS//-flto=thin/}"
+CFLAGS="${CFLAGS//-flto=auto/}"
+CFLAGS="${CFLAGS//-flto=full/}"
+CFLAGS="${CFLAGS//-flto/}"
+CXXFLAGS="${CXXFLAGS//-flto=thin/}"
+CXXFLAGS="${CXXFLAGS//-flto=auto/}"
+CXXFLAGS="${CXXFLAGS//-flto=full/}"
+CXXFLAGS="${CXXFLAGS//-flto/}"
+LDFLAGS="${LDFLAGS//-flto=thin/}"
+LDFLAGS="${LDFLAGS//-flto=auto/}"
+LDFLAGS="${LDFLAGS//-flto=full/}"
+LDFLAGS="${LDFLAGS//-flto/}"
 %meson32 \
 	-Dasm=disabled \
 	-Dx11=enabled \
